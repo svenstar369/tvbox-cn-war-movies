@@ -1,0 +1,30 @@
+# 🎖️ 国产战争片 · 自建 TVBox 播放仓
+
+从多个播放仓线路中整合出的**国产战争片专属仓**。首页即为国产战争片片单，并保留同 jar 下的影视/4K/搜索站点用于搜片播放。
+
+## 订阅地址（TVBox 配置地址填这里）
+
+- 主地址：`https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox.json`
+- 国内加速：`https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox.json`
+- CDN 备用：`https://cdn.jsdelivr.net/gh/svenstar369/tvbox-cn-war-movies@main/tvbox.json`
+- 多仓入口（可选）：`https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/urls.txt`
+
+## 内容
+
+| 文件 | 说明 |
+|---|---|
+| `tvbox.json` | 主仓配置，spider 沿用摸鱼线路 jar，站点 api 全部匹配 |
+| `piandan.json` | 片单站点数据源：国产战争片/高分/新片/战争剧 4 个分类 |
+| `war-movies.json` | 311 部国产战争片结构化清单（片名/年份/评分/地区/导演/主演/豆瓣链接/封面） |
+| `国产战争片.md` | 按评分排序的可读片单 |
+| `urls.txt` | 多仓订阅入口 |
+
+## 口径
+
+- 来源：豆瓣「选影视」接口 `电影 + 战争 + 中国大陆`，共 320 条；再按影片摘要的地区与类型清洗，剔除外国片，得 **311 部**（中国大陆 307、中国香港 3、中国台湾 1）。
+- 分类默认筛选：类型=战争、地区=中国大陆；jar 由 `piandan.json` 的 `defaults` 控制。
+- 片单为静态数据快照（2026-12-30）；仓内站点为实时搜索源，可搜到清单内影片。
+
+## 上游
+
+整合自用户提供的多仓订阅 `wxrjck/-YSC-/main/yx.txt` 中的线路（饭太硬、肥猫、摸鱼儿、王二小等）。
