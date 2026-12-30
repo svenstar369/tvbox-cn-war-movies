@@ -16,7 +16,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| `tvbox-v3.json` / `tvbox.json` | 主仓配置（内容相同），首页站点固定为静态全片单；spider 沿用摸鱼线路 jar |
+| `tvbox-v3.json` / `tvbox-full.json` / `tvbox.json` | 主仓配置（内容相同），8 个分组片单站点 + 53 个搜索站点；spider 沿用摸鱼线路 jar |
 | `vod-1.json` ~ `vod-8.json` | **分组片单数据**（苹果CMS JSON），每组 40 部、约 30KB，共 311 部；8 个首页分组站点分别指向它们 |
 | `vod.json` | 311 部全量数据存档（231KB），不再作为站点数据源，仅备用 |
 | `piandan.json` | 豆瓣片单站点配置存档，当前未启用 |
