@@ -1,8 +1,12 @@
 {
     "urls": [
         {
-            "url": "https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox-v6.json",
+            "url": "https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox-v7.json",
             "name": "🎖️国产战争片┃自建仓"
+        },
+        {
+            "url": "https://www.iyouhun.com/tv/fty",
+            "name": "🍚饭太硬┃游魂线路"
         }
     ]
 }

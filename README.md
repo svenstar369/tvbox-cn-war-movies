@@ -5,18 +5,18 @@
 ## 订阅地址（TVBox 配置地址填这里）
 
 **推荐用新地址（新文件名，强制绕过 TVBox 配置缓存）：**
-- 主地址：`https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox-v6.json`
-- 国内加速：`https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox-v6.json`
-- CDN 备用：`https://cdn.jsdelivr.net/gh/svenstar369/tvbox-cn-war-movies@main/tvbox-v6.json`
+- 主地址：`https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox-v7.json`
+- 国内加速：`https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox-v7.json`
+- CDN 备用：`https://cdn.jsdelivr.net/gh/svenstar369/tvbox-cn-war-movies@main/tvbox-v7.json`
 - 多仓入口：`https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/urls.txt`
 
 ## 内容
 
 | 文件 | 说明 |
 |---|---|
-| `tvbox-v6.json` | 当前主仓配置：1 个动态片单站点 + 53 个搜索站点；spider 沿用摸鱼线路 jar |
+| `tvbox-v7.json` | 当前主仓配置：1 个动态片单站点 + 53 个搜索站点；spider 沿用摸鱼线路 jar |
 | `api/` | 动态 API 服务（Node，无依赖）：苹果CMS 兼容接口，支持分类/分页/详情/搜索，详情带真实播放源 |
-| `api/play.json` | 预解析的播放源映射：472 部影视（电影 287 + 剧集 185）的真实 m3u8 播放地址（来自非凡/如意/红牛/百度/光速/360 等公开采集源），其余在请求详情时实时解析 |
+| `api/play.json` | 预解析的播放源映射：**496 部影视**（电影 296 + 剧集 200）的真实 m3u8 播放地址，来源为小盒子/游魂/拾光三条多仓中提取的 21 个可用苹果CMS 采集源（优先级：非凡A/非凡B → 光速 → 巨量 → 极速 → 红牛 → 烂大街 → 百度 → 魔都 → 速播 → 豪华 → 360 → 金鹰 → 量子 → 暴风 → ckzy → 如意） |
 | `war-movies.json` | 311 部国产战争片结构化清单（片名/年份/评分/地区/导演/主演/豆瓣链接/封面） |
 | `war-tv.json` | 200 部国产战争剧结构化清单（同上字段） |
 | `国产战争片.md` | 按评分排序的可读片单（电影） |
@@ -42,7 +42,9 @@
 - 电影来源：豆瓣「选影视」`电影 + 战争 + 中国大陆` 320 条，清洗地区/类型后 **311 部**（大陆 307、中国香港 3、中国台湾 1）。
 - 剧集来源：豆瓣「选影视」`电视剧 + 战争 + 中国大陆` 200 条（豆瓣该标签上限 200），全部带「战争」标签，按地区/类型清洗后 **200 部**（大陆 199、中国台湾 1）。注意豆瓣「战争」标签会包含《情深深雨濛濛》《三国演义》等战争背景/古装战争剧，按标签原样收录。
 - 动态 API 地址：`https://war-movies-vod.app.workbuddy.host/api.php/provide/vod/?sharecode=GURUV55JD7`。支持 `ac=list`（6 个分组分类）、`ac=videolist&t=<组 1-6>&pg=<页>`、`ids=<豆瓣id>`（准确详情）、`wd=<关键词>`（片名/导演/主演搜索，覆盖电影+剧集）。
-- 播放源：详情接口 `vod_play_from`/`vod_play_url` 带真实 m3u8 地址；电影每部 1~5 条线路，剧集每部最多 3 条线路（含分集列表）。预解析覆盖 电影 287/311、剧集 185/200；未覆盖的在详情请求时实时并发查询公开采集源（5 秒超时）并缓存，仍无源的可点详情页「快速搜索」。
+- 播放源：详情接口 `vod_play_from`/`vod_play_url` 带真实 m3u8 地址；电影每部最多 5 条线路，剧集每部最多 3 条线路（含分集列表）。预解析覆盖 **496/511**（电影 296/311、剧集 200/200），剩余 15 部冷门老片在详情请求时实时并发查询 21 个采集源（5 秒超时）并缓存，仍无源的可点详情页「快速搜索」。
+- 采集源筛选：从小盒子多仓、游魂多仓、拾光多仓共 96 条线路配置里提取 91 个 CMS 接口，云端实测可达且搜索正常的 21 个按优先级排序使用（已剔除搜索失效的建安/最大）。
+- 关于「饭太硬」：游魂线路的饭太硬配置（`https://www.iyouhun.com/tv/fty`）49 个站点全部是 `csp_*Guard` 的加密 jar（classes.dex + 原生 .so + .guard 数据，仅 Android 运行），没有苹果CMS JSON 接口，本地/云端无法直接调用，因此其内容无法进入本 API 的播放源；已把它作为独立一仓写进 `urls.txt` 多仓入口，TVBox 里可单独加载使用。
 - 动态 API 部署在 WorkBuddy 托管域名，需保持在线；若链接失效，可在「设置—数据管理—应用」中重新发布。
 
 ## 上游

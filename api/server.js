@@ -39,37 +39,27 @@ const groups = GROUP_DEFS.map(def => {
 
 // 运行时兜底解析源（静态 play.json 未收录时按片名实时搜索）
 const SOURCES = [
-  ['非凡', 'https://api.ffzyapi.com/api.php/provide/vod/'],
+  ['非凡A', 'http://ffzy.tv/api.php/provide/vod'],
+  ['非凡B', 'https://api.ffzyapi.com/api.php/provide/vod'],
+  ['光速', 'https://api.guangsuapi.com/api.php/provide/vod'],
+  ['巨量', 'https://api.juliang.live/api/provide/vod'],
+  ['极速', 'https://jszyapicj.com/api.php/provide/vod'],
+  ['红牛', 'https://www.hongniuzy2.com/api.php/provide/vod'],
+  ['烂大街', 'https://www.huyaapi.com/api.php/provide/vod'],
+  ['百度', 'https://api.apibdzy.com/api.php/provide/vod'],
+  ['魔都A', 'https://caiji.moduapi.cc/api.php/provide/vod'],
+  ['魔都B', 'https://www.mdzyapi.com/api.php/provide/vod'],
+  ['速播', 'https://subocj.com/api.php/provide/vod'],
+  ['豪华', 'https://hhzyapi.com/api.php/provide/vod'],
+  ['360A', 'https://360zy.com/api.php/provide/vod'],
+  ['360B', 'https://360zy.com/api.php/seaxml/vod'],
+  ['金鹰A', 'https://jyzyapi.com/api.php/provide/vod'],
+  ['金鹰B', 'https://jyzyapi.com/provide/vod'],
+  ['量子', 'https://lzzyapi.com/api.php/provide/vod'],
+  ['暴风A', 'https://apibfzy.com/api.php/provide/vod'],
+  ['暴风B', 'https://bfzyapi.com/api.php/provide/vod'],
+  ['ckzy', 'https://ckzy.me/api.php/provide/vod'],
   ['如意', 'https://cj.rytvapi.com/api.php/provide/vod/'],
-  ['红牛', 'https://www.hongniuzy2.com/api.php/provide/vod/'],
-  ['百度', 'https://api.apibdzy.com/api.php/provide/vod/'],
-  ['光速', 'https://api.guangsuapi.com/api.php/provide/vod/'],
-  ['360', 'https://360zy.com/api.php/provide/vod/'],
-  ['金鹰', 'https://jyzyapi.com/api.php/provide/vod/'],
-  ['量子', 'https://cj.lziapi.com/api.php/provide/vod/'],
-  ['电影天堂', 'https://caiji.dyttzyapi.com/api.php/provide/vod/'],
-  ['暴风', 'https://bfzyapi.com/api.php/provide/vod/'],
-  ['樱花', 'https://m3u8.apiyhzy.com/api.php/provide/vod/'],
-  ['速播', 'https://subocaiji.com/api.php/provide/vod/'],
-  ['极速', 'https://jszyapi.com/api.php/provide/vod/'],
-  ['天空', 'http://m3u8.tiankongapi.com/api.php/provide/vod/'],
-  ['卧龙', 'https://collect.wolongzyw.com/api.php/provide/vod/'],
-  ['暴风2', 'https://api.bfzyapi.com/api.php/provide/vod/'],
-  ['如意3', 'https://bycj.rytvapi.com/api.php/provide/vod/'],
-  ['红牛2', 'https://api.hongniuzy2.com/api.php/provide/vod/'],
-  ['360备用', 'https://api.360zy.com/api.php/provide/vod/'],
-  ['奥斯卡', 'https://api.1080zyku.com/inc/api.php'],
-  ['海外看', 'https://haiwaikan.com/api.php/provide/vod'],
-  ['快帆', 'https://api.kuaifan.tv/api.php/provide/vod'],
-  ['索尼', 'https://suoniapi.com/api.php/provide/vod'],
-  ['乐视', 'https://leshiapi.com/api.php/provide/vod'],
-  ['快车', 'https://caiji.kczyapi.com/api.php/provide/vod/'],
-  ['优之', 'https://api.yzzy-api.com/inc/apijson.php'],
-  ['优质', 'https://api.1080zyapi.com/api.php/provide/vod/'],
-  ['猫台', 'https://api.maotaizy.cc/api.php/provide/vod/'],
-  ['新浪', 'https://api.xinlangapi.com/api.php/provide/vod/'],
-  ['旺旺', 'https://api.wwzy.tv/api.php/provide/vod/'],
-  ['海盗', 'https://api.hhzyapi.com/api.php/provide/vod/'],
 ];
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148';
 const runtimeCache = new Map();
@@ -226,6 +216,34 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+
+  // 调试：按优先顺序重新筛选播放源（不读已缓存 play.json）
+  if (url.pathname === '/debug/refilter') {
+    const ids2 = (q.get('ids') || '').split(',').map(s => s.trim()).filter(Boolean);
+    const maxG = Math.max(1, parseInt(q.get('max') || '5', 10) || 5);
+    const targets = [];
+    for (let gi = 0; gi < groups.length; gi++) {
+      for (const m of groups[gi].items) {
+        if (ids2.includes(String(m.id))) targets.push({ m, kind: groups[gi].kind });
+      }
+    }
+    const out = {};
+    await Promise.all(targets.map(async tgt => {
+      const res2 = await Promise.all(SOURCES.map(([n, u]) => fetchSource(n, u, tgt.m.title, tgt.kind)));
+      const from = []; const uu = []; const seen = new Set();
+      for (const r of res2) {
+        if (!r) continue;
+        const g0 = r[0];
+        if (!g0) continue;
+        if (seen.has(g0[1])) continue;
+        seen.add(g0[1]);
+        from.push(g0[0]); uu.push(g0[1]);
+        if (from.length >= maxG) break;
+      }
+      if (from.length) out[String(tgt.m.id)] = { title: tgt.m.title, from: from.join('$$$'), url: uu.join('$$$'), src: from };
+    }));
+    return respond(res, { total: targets.length, resolved: Object.keys(out).length, map: out });
+  }
   // 调试：查看各上游源可达性
   if (url.pathname === '/debug/sources') {
     const wd = q.get('wd') || '大决战之辽沈战役';
