@@ -1,0 +1,10 @@
+{
+  "name": "war-movies-vod-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "苹果CMS 兼容的国产战争片静态数据动态 API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
