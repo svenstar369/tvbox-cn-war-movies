@@ -4,17 +4,84 @@
  "logo": "https://modelscope-resouces.oss-cn-zhangjiakou.aliyuncs.com/avatar%2Ff5309172-1af6-4c4f-a1c5-a4773a1cc718.gif",
  "sites": [
   {
-   "key": "WarList",
-   "name": "🎖️国产战争片┃全片单311",
+   "key": "WarList1",
+   "name": "🎖️国产战争片┃1/8",
    "type": 1,
-   "api": "https://cdn.jsdelivr.net/gh/svenstar369/tvbox-cn-war-movies@main/vod.json",
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/vod-1.json",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0,
-   "indexs": 1,
-   "style": {
-    "type": "list"
-   }
+   "indexs": 1
+  },
+  {
+   "key": "WarList2",
+   "name": "🎖️国产战争片┃2/8",
+   "type": 1,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/vod-2.json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "indexs": 0
+  },
+  {
+   "key": "WarList3",
+   "name": "🎖️国产战争片┃3/8",
+   "type": 1,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/vod-3.json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "indexs": 0
+  },
+  {
+   "key": "WarList4",
+   "name": "🎖️国产战争片┃4/8",
+   "type": 1,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/vod-4.json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "indexs": 0
+  },
+  {
+   "key": "WarList5",
+   "name": "🎖️国产战争片┃5/8",
+   "type": 1,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/vod-5.json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "indexs": 0
+  },
+  {
+   "key": "WarList6",
+   "name": "🎖️国产战争片┃6/8",
+   "type": 1,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/vod-6.json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "indexs": 0
+  },
+  {
+   "key": "WarList7",
+   "name": "🎖️国产战争片┃7/8",
+   "type": 1,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/vod-7.json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "indexs": 0
+  },
+  {
+   "key": "WarList8",
+   "name": "🎖️国产战争片┃8/8",
+   "type": 1,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/vod-8.json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "indexs": 0
   },
   {
    "key": "FishPs",
