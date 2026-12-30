@@ -4,22 +4,6 @@
  "logo": "https://modelscope-resouces.oss-cn-zhangjiakou.aliyuncs.com/avatar%2Ff5309172-1af6-4c4f-a1c5-a4773a1cc718.gif",
  "sites": [
   {
-   "key": "WarMovies",
-   "name": "🎖️国产战争片┃片单(豆瓣)",
-   "type": 3,
-   "api": "csp_PianDan",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "indexs": 0,
-   "ext": {
-    "home": {
-     "douban": "https://cdn.jsdelivr.net/gh/svenstar369/tvbox-cn-war-movies@main/piandan.json",
-     "tmdb": "https://tc-new.z.wiki/autoupload/k2fxc/20260918/yAKC/tmdb.json"
-    }
-   }
-  },
-  {
    "key": "WarList",
    "name": "🎖️国产战争片┃全片单311",
    "type": 1,
