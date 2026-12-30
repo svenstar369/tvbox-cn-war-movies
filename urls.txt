@@ -1,7 +1,7 @@
 {
     "urls": [
         {
-            "url": "https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox-v5.json",
+            "url": "https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox-v6.json",
             "name": "🎖️国产战争片┃自建仓"
         }
     ]

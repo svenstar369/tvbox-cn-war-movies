@@ -4,14 +4,38 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const movies = JSON.parse(fs.readFileSync(path.join(__dirname, 'war-movies.json'), 'utf8'));
+let tvShows = [];
+try { tvShows = JSON.parse(fs.readFileSync(path.join(__dirname, 'war-tv.json'), 'utf8')); } catch (e) { tvShows = []; }
 const playFile = path.join(__dirname, 'play.json');
 let playMap = {};
 try { playMap = JSON.parse(fs.readFileSync(playFile, 'utf8')); } catch (e) { playMap = {}; }
 
-const GROUP_SIZE = 40;
 const PAGE_SIZE = 20;
-const groups = [];
-for (let i = 0; i < movies.length; i += GROUP_SIZE) groups.push(movies.slice(i, i + GROUP_SIZE));
+
+// 年代分组：电影 3 组 + 剧集 3 组
+const GROUP_DEFS = [
+  { name: '🎬电影·经典老片', kind: 'movie', min: 0, max: 1979 },
+  { name: '🎬电影·80-90年代', kind: 'movie', min: 1980, max: 1999 },
+  { name: '🎬电影·2000年后', kind: 'movie', min: 2000, max: 9999 },
+  { name: '📺剧集·经典老剧', kind: 'tv', min: 0, max: 2009 },
+  { name: '📺剧集·2010年代', kind: 'tv', min: 2010, max: 2019 },
+  { name: '📺剧集·2020年后', kind: 'tv', min: 2020, max: 9999 },
+];
+
+function yearOf(m) {
+  const y = parseInt(m.year, 10);
+  return Number.isFinite(y) ? y : 0;
+}
+
+const groups = GROUP_DEFS.map(def => {
+  const pool = def.kind === 'tv' ? tvShows : movies;
+  const arr = pool.filter(m => {
+    const y = yearOf(m);
+    return y >= def.min && y <= def.max;
+  });
+  arr.sort((a, b) => (parseFloat(b.rate) || 0) - (parseFloat(a.rate) || 0) || yearOf(b) - yearOf(a));
+  return { name: def.name, kind: def.kind, items: arr };
+});
 
 // 运行时兜底解析源（静态 play.json 未收录时按片名实时搜索）
 const SOURCES = [
@@ -21,8 +45,8 @@ const SOURCES = [
   ['百度', 'https://api.apibdzy.com/api.php/provide/vod/'],
   ['光速', 'https://api.guangsuapi.com/api.php/provide/vod/'],
   ['360', 'https://360zy.com/api.php/provide/vod/'],
-  ['量子', 'https://cj.lziapi.com/api.php/provide/vod/'],
   ['金鹰', 'https://jyzyapi.com/api.php/provide/vod/'],
+  ['量子', 'https://cj.lziapi.com/api.php/provide/vod/'],
   ['电影天堂', 'https://caiji.dyttzyapi.com/api.php/provide/vod/'],
   ['暴风', 'https://bfzyapi.com/api.php/provide/vod/'],
   ['樱花', 'https://m3u8.apiyhzy.com/api.php/provide/vod/'],
@@ -54,7 +78,7 @@ function normTitle(t) {
   return String(t || '').replace(/[\s·:：\-—/（）()《》\[\]【】.!！?？,，]/g, '').toLowerCase();
 }
 
-function pickMatch(list, title) {
+function pickMatch(list, title, kind) {
   const variants = [title];
   const first = String(title || '').split(/\s+/)[0];
   if (first && first !== title && first.length >= 2) variants.push(first);
@@ -63,6 +87,9 @@ function pickMatch(list, title) {
   for (const x of list) {
     const name = x.vod_name || '';
     if (name.includes('解说')) continue;
+    const tn = String(x.type_name || '');
+    if (kind === 'tv' && tn.includes('片') && !tn.includes('剧')) continue;
+    if (kind === 'movie' && tn.includes('剧') && !tn.includes('片')) continue;
     const nn = normTitle(name);
     if (nts.includes(nn)) return x;
     if (!best && nts.some(nt => nn.startsWith(nt) && nn.length - nt.length <= 2)) best = x;
@@ -83,7 +110,7 @@ function extractPlay(item, label) {
   return out;
 }
 
-async function fetchSource(name, api, title) {
+async function fetchSource(name, api, title, kind) {
   const variants = [title];
   const first = title.split(/\s+/)[0];
   if (first && first !== title && first.length >= 2) variants.push(first);
@@ -96,13 +123,12 @@ async function fetchSource(name, api, title) {
         signal: ctrl.signal,
       });
       const d = await r.json();
-      const hit = pickMatch(d.list || [], title);
+      const hit = pickMatch(d.list || [], title, kind);
       if (hit) {
         const groups = extractPlay(hit, name);
         if (groups.length) return groups;
       }
     } catch (e) {
-      // 该源失败则直接放弃
       return null;
     } finally {
       clearTimeout(timer);
@@ -111,11 +137,12 @@ async function fetchSource(name, api, title) {
   return null;
 }
 
-async function resolveRuntime(m) {
+async function resolveRuntime(m, kind) {
   const key = String(m.id);
   if (playMap[key]) return playMap[key];
   if (runtimeCache.has(key)) return runtimeCache.get(key);
-  const results = await Promise.all(SOURCES.map(([n, u]) => fetchSource(n, u, m.title)));
+  const results = await Promise.all(SOURCES.map(([n, u]) => fetchSource(n, u, m.title, kind)));
+  const maxGroups = kind === 'tv' ? 3 : 5;
   const seen = new Set();
   const from = [];
   const url = [];
@@ -126,30 +153,27 @@ async function resolveRuntime(m) {
       seen.add(u);
       from.push(label);
       url.push(u);
-      if (from.length >= 5) break;
+      if (from.length >= maxGroups) break;
     }
-    if (from.length >= 5) break;
+    if (from.length >= maxGroups) break;
   }
   const entry = from.length ? { from: from.join('$$$'), url: url.join('$$$'), title: m.title } : null;
   runtimeCache.set(key, entry);
   return entry;
 }
 
-function typeName(gi) {
-  return '国产战争片 ' + (gi + 1) + '/' + groups.length;
-}
-
 function toVod(m, gi, play) {
+  const g = groups[gi];
   const p = play !== undefined ? play : playMap[String(m.id)] || null;
   return {
     vod_id: m.id,
     vod_name: m.title,
     type_id: gi + 1,
-    type_name: typeName(gi),
+    type_name: g.name,
     vod_year: String(m.year || ''),
     vod_area: m.region || '',
     vod_score: String(m.rate || ''),
-    vod_remarks: m.rate ? m.rate + '分' : '',
+    vod_remarks: (m.rate ? m.rate + '分' : '') + (g.kind === 'tv' ? ' · 剧集' : ''),
     vod_pic: m.cover || '',
     vod_director: (m.directors || []).join('、'),
     vod_actor: (m.actors || []).join('、'),
@@ -159,6 +183,7 @@ function toVod(m, gi, play) {
       (m.types || []).join('/'),
       m.rate ? '评分 ' + m.rate : '',
       m.duration,
+      g.kind === 'tv' ? '类型：电视剧' : '类型：电影',
       m.directors && m.directors.length ? '导演：' + m.directors.join('、') : '',
       m.actors && m.actors.length ? '主演：' + m.actors.join('、') : '',
       m.url ? '豆瓣：' + m.url : ''
@@ -170,7 +195,7 @@ function toVod(m, gi, play) {
 }
 
 function classList() {
-  return groups.map((g, i) => ({ type_id: i + 1, type_name: typeName(i) }));
+  return groups.map((g, i) => ({ type_id: i + 1, type_name: g.name }));
 }
 
 function respond(res, obj) {
@@ -190,7 +215,15 @@ const server = http.createServer(async (req, res) => {
 
   // 健康检查
   if (url.pathname === '/' && !ac) {
-    return respond(res, { ok: true, total: movies.length, groups: groups.length, pageSize: PAGE_SIZE, withPlay: Object.keys(playMap).length });
+    return respond(res, {
+      ok: true,
+      movies: movies.length,
+      tv: tvShows.length,
+      total: movies.length + tvShows.length,
+      groups: groups.map(g => ({ name: g.name, count: g.items.length })),
+      pageSize: PAGE_SIZE,
+      withPlay: Object.keys(playMap).length
+    });
   }
 
   // 调试：查看各上游源可达性
@@ -211,13 +244,13 @@ const server = http.createServer(async (req, res) => {
     return respond(res, { wd, results });
   }
 
-  // 搜索
+  // 搜索（电影 + 剧集）
   const wd = (q.get('wd') || '').trim();
   if (wd) {
     const kw = wd.toLowerCase();
     const hit = [];
     for (let gi = 0; gi < groups.length; gi++) {
-      for (const m of groups[gi]) {
+      for (const m of groups[gi].items) {
         const hay = [m.title, (m.directors || []).join(' '), (m.actors || []).join(' '), m.year, m.region].join(' ').toLowerCase();
         if (hay.includes(kw)) hit.push(toVod(m, gi));
       }
@@ -231,24 +264,28 @@ const server = http.createServer(async (req, res) => {
     const want = ids.split(',').map(s => s.trim()).filter(Boolean);
     const targets = [];
     for (let gi = 0; gi < groups.length; gi++) {
-      for (const m of groups[gi]) {
-        if (want.includes(String(m.id))) targets.push({ m, gi });
+      for (const m of groups[gi].items) {
+        if (want.includes(String(m.id))) targets.push({ m, gi, kind: groups[gi].kind });
       }
     }
-    const plays = await Promise.all(targets.map(t => resolveRuntime(t.m).catch(() => null)));
+    const plays = await Promise.all(targets.map(t => resolveRuntime(t.m, t.kind).catch(() => null)));
     const out = targets.map((t, i) => toVod(t.m, t.gi, plays[i]));
     return respond(res, { code: 1, msg: 'success', page: 1, pagecount: 1, limit: String(PAGE_SIZE), total: out.length, list: out });
   }
 
-  // 分类/首页
+  // 分类列表
   if (ac === 'list') {
-    return respond(res, { code: 1, msg: 'success', page: 1, pagecount: 1, limit: String(PAGE_SIZE), total: movies.length, class: classList(), list: [] });
+    return respond(res, {
+      code: 1, msg: 'success', page: 1, pagecount: 1, limit: String(PAGE_SIZE),
+      total: movies.length + tvShows.length, class: classList(), list: []
+    });
   }
 
+  // 分类内容（t = 1..6，pg = 页码）
   const t = parseInt(q.get('t') || '1', 10);
   const gi = Number.isFinite(t) && t >= 1 && t <= groups.length ? t - 1 : 0;
   const pg = Math.max(1, parseInt(q.get('pg') || '1', 10) || 1);
-  const arr = groups[gi];
+  const arr = groups[gi].items;
   const pagecount = Math.max(1, Math.ceil(arr.length / PAGE_SIZE));
   const start = (pg - 1) * PAGE_SIZE;
   const list = arr.slice(start, start + PAGE_SIZE).map(m => toVod(m, gi));
@@ -266,5 +303,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log('war vod api listening on ' + PORT + ', movies=' + movies.length + ', groups=' + groups.length + ', withPlay=' + Object.keys(playMap).length);
+  console.log('war vod api listening on ' + PORT + ', movies=' + movies.length + ', tv=' + tvShows.length + ', groups=' + groups.length + ', withPlay=' + Object.keys(playMap).length);
 });
