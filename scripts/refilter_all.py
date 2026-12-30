@@ -33,12 +33,25 @@ def main():
     ap.add_argument('--out', default='/tmp/refilter_all.json')
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--batch', type=int, default=10)
+    ap.add_argument('--only-missing', action='store_true',
+                    help='只筛 api/play.json 里还没有源（或 --force-ids 指定）的 id')
+    ap.add_argument('--ids', default='', help='只筛这些豆瓣 id（逗号分隔）')
     args = ap.parse_args()
 
     mv = json.load(open(os.path.join(ROOT, 'api', 'war-movies.json'), encoding='utf-8'))
     tv = json.load(open(os.path.join(ROOT, 'api', 'war-tv.json'), encoding='utf-8'))
     mv_ids = [str(m['id']) for m in mv]
     tv_ids = [str(m['id']) for m in tv]
+    play_path = os.path.join(ROOT, 'api', 'play.json')
+    done_ids = set(json.load(open(play_path, encoding='utf-8'))) if os.path.exists(play_path) else set()
+    if args.ids:
+        want = set(x.strip() for x in args.ids.split(',') if x.strip())
+        mv_ids = [i for i in mv_ids if i in want]
+        tv_ids = [i for i in tv_ids if i in want]
+    elif args.only_missing:
+        mv_ids = [i for i in mv_ids if i not in done_ids]
+        tv_ids = [i for i in tv_ids if i not in done_ids]
+    print('待筛: 电影 %d, 剧集 %d' % (len(mv_ids), len(tv_ids)), flush=True)
 
     def batch(task):
         chunk, kind = task

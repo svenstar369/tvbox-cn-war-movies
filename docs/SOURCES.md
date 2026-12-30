@@ -32,27 +32,27 @@
 
 | # | 名称 | 接口 | play.json 条数 |
 |---|---|---|---|
-| 1 | 非凡A | `http://ffzy.tv/api.php/provide/vod` | 416 |
+| 1 | 非凡A | `http://ffzy.tv/api.php/provide/vod` | 687 |
 | 2 | 非凡B | `https://api.ffzyapi.com/api.php/provide/vod` | （与 A 合并计） |
-| 3 | 光速 | `https://api.guangsuapi.com/api.php/provide/vod` | 353 |
-| 4 | 巨量 | `https://api.juliang.live/api/provide/vod` | 446 |
-| 5 | 极速 | `https://jszyapicj.com/api.php/provide/vod` | 245 |
-| 6 | 红牛 | `https://www.hongniuzy2.com/api.php/provide/vod` | 227 |
-| 7 | 烂大街 | `https://www.huyaapi.com/api.php/provide/vod` | 54 |
-| 8 | 百度 | `https://api.apibdzy.com/api.php/provide/vod` | 50 |
-| 9 | 魔都A | `https://caiji.moduapi.cc/api.php/provide/vod` | 31 |
+| 3 | 光速 | `https://api.guangsuapi.com/api.php/provide/vod` | 581 |
+| 4 | 巨量 | `https://api.juliang.live/api/provide/vod` | 754 |
+| 5 | 极速 | `https://jszyapicj.com/api.php/provide/vod` | 334 |
+| 6 | 红牛 | `https://www.hongniuzy2.com/api.php/provide/vod` | 284 |
+| 7 | 烂大街 | `https://www.huyaapi.com/api.php/provide/vod` | 65 |
+| 8 | 百度 | `https://api.apibdzy.com/api.php/provide/vod` | 69 |
+| 9 | 魔都A | `https://caiji.moduapi.cc/api.php/provide/vod` | 41 |
 | 10 | 魔都B | `https://www.mdzyapi.com/api.php/provide/vod` | —（被 A 覆盖） |
-| 11 | 速播 | `https://subocj.com/api.php/provide/vod` | — |
+| 11 | 速播 | `https://subocj.com/api.php/provide/vod` | 2 |
 | 12 | 豪华 | `https://hhzyapi.com/api.php/provide/vod` | 1 |
-| 13 | 360A | `https://360zy.com/api.php/provide/vod` | 17 |
+| 13 | 360A | `https://360zy.com/api.php/provide/vod` | 22 |
 | 14 | 360B | `https://360zy.com/api.php/seaxml/vod` | — |
 | 15 | 金鹰A | `https://jyzyapi.com/api.php/provide/vod` | 1 |
 | 16 | 金鹰B | `https://jyzyapi.com/provide/vod` | — |
-| 17 | 量子 | `https://lzzyapi.com/api.php/provide/vod` | 60 |
-| 18 | 暴风A | `https://apibfzy.com/api.php/provide/vod` | 47 |
+| 17 | 量子 | `https://lzzyapi.com/api.php/provide/vod` | 91 |
+| 18 | 暴风A | `https://apibfzy.com/api.php/provide/vod` | 92 |
 | 19 | 暴风B | `https://bfzyapi.com/api.php/provide/vod` | — |
-| 20 | ckzy | `https://ckzy.me/api.php/provide/vod` | — |
-| 21 | 如意 | `https://cj.rytvapi.com/api.php/provide/vod/` | 7 |
+| 20 | ckzy | `https://ckzy.me/api.php/provide/vod` | 1 |
+| 21 | 如意 | `https://cj.rytvapi.com/api.php/provide/vod/` | 9 |
 
 > 另有 3 条历史标签（`非凡`、`金鹰A`、`豪华` 各 1）来自 v5/v6 的旧版解析结果，重跑 refilter 后会被新标签覆盖。
 > 表中「—」表示该源当前未被采用（同源前序接口已拿到线路，或该片未命中），不代表不可用。
@@ -70,9 +70,9 @@
 - 同一部片不重复取相同 m3u8 地址；电影每部最多 5 线路（同一源 ≤ 2），剧集每部最多 3 线路（每源取 1 条，串内含全部分集）。
 - 预解析缺失或失效时：详情请求实时并发查 21 源（5s 超时）→ 内存缓存；仍无源则 UI 上点「快速搜索」。
 
-## 6. 仍无源的 15 部（2026-12-31）
+## 6. 仍无源的 32 部（2026-12-31）
 
-- 电影 12：老哨卡、贞贞、生死同心、西楚霸王之楚汉争霸、风雨下钟山、激战无名川、大汉风之鸿门宴、为国而歌、天宝、我的爷爷、一生交给党、三湾改编
-- 剧集 3：三国演义（精编版）、盖世太保枪口下的中国女人、雷霆战将
+- 电影 21：寂静的哨所、老哨卡、高原如梦、孤女恋、贞贞、生死同心、西楚霸王之楚汉争霸、风雨下钟山、毛泽东在1925、激战无名川、大汉风之鸿门宴、为国而歌、马本斋和他的母亲、天宝、我的爷爷、一生交给党、三湾改编、疾风正劲、十八勇士、火线青春、民的1911
+- 剧集 11：三国演义（精编版）、潮起潮落、雄关漫道、波涛汹涌、盖世太保枪口下的中国女人、垂直打击、义者无敌、断喉弩、雷霆战将、军港之夜、尉官二十刚出头
 
 原因多为片名带别名后缀（如「西楚霸王之楚汉争霸 西楚霸王之楚汉爭霸」）、极冷门老片或采集源未收录。后续若新增可用源，重跑 `refilter_all.py` + `merge_play.py` 即可自动补齐。

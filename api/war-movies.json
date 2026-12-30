@@ -25,6 +25,48 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2319879389.jpg"
  },
  {
+  "id": "1464526",
+  "title": "横空出世",
+  "year": "1999",
+  "rate": "9.4",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "陈国星"
+  ],
+  "actors": [
+   "李雪健",
+   "李幼斌"
+  ],
+  "url": "https://movie.douban.com/subject/1464526/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2681316033.jpg"
+ },
+ {
+  "id": "1291858",
+  "title": "鬼子来了",
+  "year": "2000",
+  "rate": "9.3",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "喜剧"
+  ],
+  "duration": "",
+  "directors": [
+   "姜文"
+  ],
+  "actors": [
+   "姜文",
+   "香川照之"
+  ],
+  "url": "https://movie.douban.com/subject/1291858/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2930874010.jpg"
+ },
+ {
   "id": "1424552",
   "title": "大决战之辽沈战役",
   "year": "1991",
@@ -140,6 +182,27 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2899667307.jpg"
  },
  {
+  "id": "1448751",
+  "title": "周恩来",
+  "year": "1992",
+  "rate": "8.9",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "传记"
+  ],
+  "duration": "",
+  "directors": [
+   "丁荫楠"
+  ],
+  "actors": [
+   "王铁成",
+   "郑小娟"
+  ],
+  "url": "https://movie.douban.com/subject/1448751/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2457045114.jpg"
+ },
+ {
   "id": "1307201",
   "title": "血战台儿庄",
   "year": "1986",
@@ -216,6 +279,29 @@
   "cover": "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2517655851.jpg"
  },
  {
+  "id": "1457435",
+  "title": "东方红",
+  "year": "1965",
+  "rate": "8.8",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "歌舞",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "王苹",
+   "李恩杰"
+  ],
+  "actors": [
+   "邓玉华",
+   "王昆"
+  ],
+  "url": "https://movie.douban.com/subject/1457435/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2329410348.jpg"
+ },
+ {
   "id": "35811064",
   "title": "欢迎来龙餐馆",
   "year": "2026",
@@ -265,6 +351,49 @@
   ],
   "url": "https://movie.douban.com/subject/36809864/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2924276740.jpg"
+ },
+ {
+  "id": "1828115",
+  "title": "色，戒",
+  "year": "2007",
+  "rate": "8.7",
+  "region": "中国台湾 中国大陆 美国 中国香港",
+  "types": [
+   "剧情",
+   "爱情",
+   "情色"
+  ],
+  "duration": "",
+  "directors": [
+   "李安"
+  ],
+  "actors": [
+   "梁朝伟",
+   "汤唯"
+  ],
+  "url": "https://movie.douban.com/subject/1828115/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p453716305.jpg"
+ },
+ {
+  "id": "2267156",
+  "title": "寂静的哨所",
+  "year": "2007",
+  "rate": "8.6",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "爱情"
+  ],
+  "duration": "",
+  "directors": [
+   "张力"
+  ],
+  "actors": [
+   "郭晓峰",
+   "李晓强"
+  ],
+  "url": "https://movie.douban.com/subject/2267156/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2459946690.jpg"
  },
  {
   "id": "1308078",
@@ -345,6 +474,27 @@
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2252295686.jpg"
  },
  {
+  "id": "1389915",
+  "title": "一江春水向东流",
+  "year": "1947",
+  "rate": "8.6",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "蔡楚生",
+   "郑君里"
+  ],
+  "actors": [
+   "白杨",
+   "陶金"
+  ],
+  "url": "https://movie.douban.com/subject/1389915/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2503175729.jpg"
+ },
+ {
   "id": "3734112",
   "title": "风声",
   "year": "2009",
@@ -422,6 +572,26 @@
   ],
   "url": "https://movie.douban.com/subject/1306505/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2201469903.jpg"
+ },
+ {
+  "id": "26600280",
+  "title": "老兵",
+  "year": "2015",
+  "rate": "8.4",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "何易铮"
+  ],
+  "actors": [
+   "金士杰",
+   "陈强华"
+  ],
+  "url": "https://movie.douban.com/subject/26600280/",
+  "cover": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p2264788921.jpg"
  },
  {
   "id": "2262160",
@@ -784,6 +954,24 @@
   "cover": "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2190901411.jpg"
  },
  {
+  "id": "3012368",
+  "title": "高原如梦",
+  "year": "2001",
+  "rate": "8.1",
+  "region": "中国大陆",
+  "types": [],
+  "duration": "",
+  "directors": [
+   "周友朝"
+  ],
+  "actors": [
+   "黄海波",
+   "丁勇岱"
+  ],
+  "url": "https://movie.douban.com/subject/3012368/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2870769515.jpg"
+ },
+ {
   "id": "2262149",
   "title": "大进军——席卷大西南",
   "year": "1998",
@@ -887,6 +1075,26 @@
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2902828755.jpg"
  },
  {
+  "id": "1431694",
+  "title": "永不消逝的电波",
+  "year": "1958",
+  "rate": "8.1",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "王苹"
+  ],
+  "actors": [
+   "孙道临",
+   "袁霞"
+  ],
+  "url": "https://movie.douban.com/subject/1431694/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2551228218.jpg"
+ },
+ {
   "id": "3008469",
   "title": "关连长",
   "year": "1951",
@@ -962,6 +1170,27 @@
   ],
   "url": "https://movie.douban.com/subject/25757187/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2316504999.jpg"
+ },
+ {
+  "id": "2295885",
+  "title": "西风烈",
+  "year": "2006",
+  "rate": "8.0",
+  "region": "中国大陆",
+  "types": [
+   "历史",
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "董玲"
+  ],
+  "actors": [
+   "杨海超",
+   "韩立勇"
+  ],
+  "url": "https://movie.douban.com/subject/2295885/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2552323426.jpg"
  },
  {
   "id": "1915671",
@@ -1114,6 +1343,27 @@
   ],
   "url": "https://movie.douban.com/subject/3240787/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2677312750.jpg"
+ },
+ {
+  "id": "1439400",
+  "title": "焦裕禄",
+  "year": "1990",
+  "rate": "7.9",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "传记"
+  ],
+  "duration": "",
+  "directors": [
+   "王冀邢"
+  ],
+  "actors": [
+   "李雪健",
+   "李仁堂"
+  ],
+  "url": "https://movie.douban.com/subject/1439400/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2560061956.jpg"
  },
  {
   "id": "4189670",
@@ -1394,6 +1644,48 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2538982107.jpg"
  },
  {
+  "id": "1884902",
+  "title": "孤女恋",
+  "year": "1986",
+  "rate": "7.8",
+  "region": "中国大陆",
+  "types": [
+   "爱情",
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "广春兰"
+  ],
+  "actors": [
+   "嘉娜",
+   "艾尔昔"
+  ],
+  "url": "https://movie.douban.com/subject/1884902/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2529049118.jpg"
+ },
+ {
+  "id": "1765185",
+  "title": "羊城暗哨",
+  "year": "1957",
+  "rate": "7.8",
+  "region": "中国大陆",
+  "types": [
+   "悬疑",
+   "惊悚"
+  ],
+  "duration": "",
+  "directors": [
+   "卢珏"
+  ],
+  "actors": [
+   "冯喆",
+   "梁明"
+  ],
+  "url": "https://movie.douban.com/subject/1765185/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2637169448.jpg"
+ },
+ {
   "id": "1307015",
   "title": "大路",
   "year": "1935",
@@ -1499,6 +1791,26 @@
   ],
   "url": "https://movie.douban.com/subject/26862829/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2507227732.jpg"
+ },
+ {
+  "id": "24751763",
+  "title": "罗曼蒂克消亡史",
+  "year": "2016",
+  "rate": "7.7",
+  "region": "中国大陆 中国香港",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "程耳"
+  ],
+  "actors": [
+   "葛优",
+   "章子怡"
+  ],
+  "url": "https://movie.douban.com/subject/24751763/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2404553168.jpg"
  },
  {
   "id": "10807909",
@@ -1703,6 +2015,27 @@
   ],
   "url": "https://movie.douban.com/subject/1482707/",
   "cover": "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2510077051.jpg"
+ },
+ {
+  "id": "1432824",
+  "title": "武训传",
+  "year": "1951",
+  "rate": "7.7",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "传记"
+  ],
+  "duration": "",
+  "directors": [
+   "孙瑜"
+  ],
+  "actors": [
+   "赵丹",
+   "黄宗英"
+  ],
+  "url": "https://movie.douban.com/subject/1432824/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p1576044853.jpg"
  },
  {
   "id": "6736369",
@@ -2123,6 +2456,27 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2585087963.jpg"
  },
  {
+  "id": "35288767",
+  "title": "革命者",
+  "year": "2021",
+  "rate": "7.5",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "徐展雄"
+  ],
+  "actors": [
+   "张颂文",
+   "李易峰"
+  ],
+  "url": "https://movie.douban.com/subject/35288767/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2666303410.jpg"
+ },
+ {
   "id": "26754233",
   "title": "八佰",
   "year": "2020",
@@ -2274,6 +2628,27 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p605521063.jpg"
  },
  {
+  "id": "3813953",
+  "title": "对岸的战争",
+  "year": "2008",
+  "rate": "7.5",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "家庭"
+  ],
+  "duration": "",
+  "directors": [
+   "李欣"
+  ],
+  "actors": [
+   "成泰燊",
+   "戴逸辰"
+  ],
+  "url": "https://movie.douban.com/subject/3813953/",
+  "cover": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p2458689911.jpg"
+ },
+ {
   "id": "3113759",
   "title": "围剿",
   "year": "2006",
@@ -2322,6 +2697,26 @@
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2359287304.jpg"
  },
  {
+  "id": "1433368",
+  "title": "晚钟",
+  "year": "1989",
+  "rate": "7.5",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "吴子牛"
+  ],
+  "actors": [
+   "陶泽如",
+   "孙敏"
+  ],
+  "url": "https://movie.douban.com/subject/1433368/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2820105932.jpg"
+ },
+ {
   "id": "2007003",
   "title": "湘西剿匪记第二集 湘西剿匪记2",
   "year": "1987",
@@ -2345,6 +2740,28 @@
   ],
   "url": "https://movie.douban.com/subject/2007003/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2226928189.jpg"
+ },
+ {
+  "id": "1864713",
+  "title": "少年彭德怀",
+  "year": "1986",
+  "rate": "7.5",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "儿童",
+   "传记"
+  ],
+  "duration": "",
+  "directors": [
+   "马秉煜"
+  ],
+  "actors": [
+   "李海浪",
+   "富大龙"
+  ],
+  "url": "https://movie.douban.com/subject/1864713/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2528109400.jpg"
  },
  {
   "id": "1302573",
@@ -2643,6 +3060,48 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2868255030.jpg"
  },
  {
+  "id": "1472772",
+  "title": "屠城血证",
+  "year": "1987",
+  "rate": "7.4",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "罗冠群"
+  ],
+  "actors": [
+   "翟乃社",
+   "陈道明"
+  ],
+  "url": "https://movie.douban.com/subject/1472772/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2528667913.jpg"
+ },
+ {
+  "id": "1667008",
+  "title": "西安事变",
+  "year": "1981",
+  "rate": "7.4",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "成荫"
+  ],
+  "actors": [
+   "金安歌",
+   "辛静"
+  ],
+  "url": "https://movie.douban.com/subject/1667008/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2252888515.jpg"
+ },
+ {
   "id": "2274946",
   "title": "三进山城",
   "year": "1965",
@@ -2866,6 +3325,28 @@
   ],
   "url": "https://movie.douban.com/subject/11625164/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2497267933.jpg"
+ },
+ {
+  "id": "32493124",
+  "title": "悬崖之上",
+  "year": "2021",
+  "rate": "7.3",
+  "region": "中国大陆 中国香港",
+  "types": [
+   "剧情",
+   "动作",
+   "悬疑"
+  ],
+  "duration": "",
+  "directors": [
+   "张艺谋"
+  ],
+  "actors": [
+   "张译",
+   "于和伟"
+  ],
+  "url": "https://movie.douban.com/subject/32493124/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2638045698.jpg"
  },
  {
   "id": "27063335",
@@ -3169,6 +3650,27 @@
   ],
   "url": "https://movie.douban.com/subject/26581128/",
   "cover": "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2391797941.jpg"
+ },
+ {
+  "id": "6011806",
+  "title": "厨子戏子痞子",
+  "year": "2013",
+  "rate": "7.2",
+  "region": "中国大陆",
+  "types": [
+   "喜剧",
+   "动作"
+  ],
+  "duration": "",
+  "directors": [
+   "管虎"
+  ],
+  "actors": [
+   "刘烨",
+   "张涵予"
+  ],
+  "url": "https://movie.douban.com/subject/6011806/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p1903751875.jpg"
  },
  {
   "id": "1830194",
@@ -3524,6 +4026,26 @@
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2225660666.jpg"
  },
  {
+  "id": "4910198",
+  "title": "岁岁清明",
+  "year": "2011",
+  "rate": "7.0",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "肖风"
+  ],
+  "actors": [
+   "钱佩怡",
+   "盛翔"
+  ],
+  "url": "https://movie.douban.com/subject/4910198/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p996873133.jpg"
+ },
+ {
   "id": "2972499",
   "title": "烽火",
   "year": "2008",
@@ -3848,6 +4370,28 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2898557049.jpg"
  },
  {
+  "id": "6041191",
+  "title": "听风者",
+  "year": "2012",
+  "rate": "6.9",
+  "region": "中国大陆 中国香港",
+  "types": [
+   "剧情",
+   "悬疑"
+  ],
+  "duration": "",
+  "directors": [
+   "麦兆辉",
+   "庄文强"
+  ],
+  "actors": [
+   "梁朝伟",
+   "周迅"
+  ],
+  "url": "https://movie.douban.com/subject/6041191/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p1400056430.jpg"
+ },
+ {
   "id": "2255992",
   "title": "凤凰",
   "year": "2007",
@@ -4006,6 +4550,48 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2538060707.jpg"
  },
  {
+  "id": "1472234",
+  "title": "雷锋",
+  "year": "1965",
+  "rate": "6.9",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "传记"
+  ],
+  "duration": "",
+  "directors": [
+   "董兆琪"
+  ],
+  "actors": [
+   "董金棠",
+   "杨贵发"
+  ],
+  "url": "https://movie.douban.com/subject/1472234/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2435541140.jpg"
+ },
+ {
+  "id": "1480411",
+  "title": "金沙江畔",
+  "year": "1963",
+  "rate": "6.9",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "傅超武"
+  ],
+  "actors": [
+   "崔超明",
+   "冯喆"
+  ],
+  "url": "https://movie.douban.com/subject/1480411/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2687976448.jpg"
+ },
+ {
   "id": "1305227",
   "title": "战上海",
   "year": "1959",
@@ -4135,6 +4721,29 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p904986458.jpg"
  },
  {
+  "id": "5343629",
+  "title": "秋之白华",
+  "year": "2011",
+  "rate": "6.8",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "爱情",
+   "传记",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "霍建起"
+  ],
+  "actors": [
+   "窦骁",
+   "董洁"
+  ],
+  "url": "https://movie.douban.com/subject/5343629/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p1069481048.jpg"
+ },
+ {
   "id": "5045804",
   "title": "康定情歌",
   "year": "2010",
@@ -4159,6 +4768,26 @@
   ],
   "url": "https://movie.douban.com/subject/5045804/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p678178958.jpg"
+ },
+ {
+  "id": "2271671",
+  "title": "毛泽东在1925",
+  "year": "2001",
+  "rate": "6.8",
+  "region": "中国大陆",
+  "types": [
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "张金标"
+  ],
+  "actors": [
+   "王霎",
+   "王惠涓"
+  ],
+  "url": "https://movie.douban.com/subject/2271671/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2699967246.jpg"
  },
  {
   "id": "1472057",
@@ -4318,6 +4947,49 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2913374899.jpg"
  },
  {
+  "id": "35125443",
+  "title": "1921",
+  "year": "2021",
+  "rate": "6.7",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "黄建新",
+   "郑大圣"
+  ],
+  "actors": [
+   "黄轩",
+   "倪妮"
+  ],
+  "url": "https://movie.douban.com/subject/35125443/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2665014115.jpg"
+ },
+ {
+  "id": "1464563",
+  "title": "冲出亚马逊",
+  "year": "2002",
+  "rate": "6.7",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "动作"
+  ],
+  "duration": "",
+  "directors": [
+   "宋业明"
+  ],
+  "actors": [
+   "侯勇",
+   "穆立新"
+  ],
+  "url": "https://movie.douban.com/subject/1464563/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p1798753903.jpg"
+ },
+ {
   "id": "2279838",
   "title": "山顶上的钟声",
   "year": "1999",
@@ -4341,6 +5013,27 @@
   ],
   "url": "https://movie.douban.com/subject/2279838/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1805058020.jpg"
+ },
+ {
+  "id": "2327492",
+  "title": "冲天飞豹",
+  "year": "1999",
+  "rate": "6.7",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "动作"
+  ],
+  "duration": "",
+  "directors": [
+   "王瑞"
+  ],
+  "actors": [
+   "胡军",
+   "王学圻"
+  ],
+  "url": "https://movie.douban.com/subject/2327492/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2870178695.jpg"
  },
  {
   "id": "1834694",
@@ -4498,6 +5191,28 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2908701888.jpg"
  },
  {
+  "id": "35372742",
+  "title": "无名",
+  "year": "2023",
+  "rate": "6.6",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "悬疑",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "程耳"
+  ],
+  "actors": [
+   "梁朝伟",
+   "王一博"
+  ],
+  "url": "https://movie.douban.com/subject/35372742/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2923651715.jpg"
+ },
+ {
   "id": "4896305",
   "title": "辛亥革命",
   "year": "2011",
@@ -4523,6 +5238,26 @@
   ],
   "url": "https://movie.douban.com/subject/4896305/",
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p1240455745.jpg"
+ },
+ {
+  "id": "5915794",
+  "title": "百年情书",
+  "year": "2011",
+  "rate": "6.6",
+  "region": "中国大陆",
+  "types": [
+   "传记"
+  ],
+  "duration": "",
+  "directors": [
+   "金舸"
+  ],
+  "actors": [
+   "李雪健",
+   "蒋梦婕"
+  ],
+  "url": "https://movie.douban.com/subject/5915794/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p1512704784.jpg"
  },
  {
   "id": "2270516",
@@ -4574,6 +5309,91 @@
   ],
   "url": "https://movie.douban.com/subject/2305285/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2504969223.jpg"
+ },
+ {
+  "id": "4886284",
+  "title": "吕梁英雄",
+  "year": "1950",
+  "rate": "6.6",
+  "region": "中国大陆",
+  "types": [
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "吕班",
+   "伊琳"
+  ],
+  "actors": [
+   "李百万",
+   "郭允泰"
+  ],
+  "url": "https://movie.douban.com/subject/4886284/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2580432787.jpg"
+ },
+ {
+  "id": "35209731",
+  "title": "长空之王",
+  "year": "2023",
+  "rate": "6.5",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "动作"
+  ],
+  "duration": "",
+  "directors": [
+   "刘晓世"
+  ],
+  "actors": [
+   "王一博",
+   "胡军"
+  ],
+  "url": "https://movie.douban.com/subject/35209731/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2924485636.jpg"
+ },
+ {
+  "id": "4718369",
+  "title": "白鹿原",
+  "year": "2012",
+  "rate": "6.5",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "王全安"
+  ],
+  "actors": [
+   "张丰毅",
+   "张雨绮"
+  ],
+  "url": "https://movie.douban.com/subject/4718369/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p1624660243.jpg"
+ },
+ {
+  "id": "5924360",
+  "title": "竞雄女侠秋瑾",
+  "year": "2011",
+  "rate": "6.5",
+  "region": "中国大陆 中国香港",
+  "types": [
+   "剧情",
+   "动作",
+   "传记"
+  ],
+  "duration": "",
+  "directors": [
+   "邱礼涛"
+  ],
+  "actors": [
+   "黄奕",
+   "杜宇航"
+  ],
+  "url": "https://movie.douban.com/subject/5924360/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p1239897713.jpg"
  },
  {
   "id": "1937203",
@@ -4654,6 +5474,26 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2501979120.jpg"
  },
  {
+  "id": "1307299",
+  "title": "黄桥决战",
+  "year": "1985",
+  "rate": "6.5",
+  "region": "中国大陆",
+  "types": [
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "杨昭仁"
+  ],
+  "actors": [
+   "刘锡田",
+   "郭平"
+  ],
+  "url": "https://movie.douban.com/subject/1307299/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2684828990.jpg"
+ },
+ {
   "id": "6010023",
   "title": "挺进中原",
   "year": "1979",
@@ -4705,6 +5545,28 @@
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2537298266.jpg"
  },
  {
+  "id": "30450557",
+  "title": "极寒之城",
+  "year": "2023",
+  "rate": "6.4",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "动作",
+   "悬疑"
+  ],
+  "duration": "",
+  "directors": [
+   "杨枫"
+  ],
+  "actors": [
+   "夏雨",
+   "李立群"
+  ],
+  "url": "https://movie.douban.com/subject/30450557/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2892959059.jpg"
+ },
+ {
   "id": "36097627",
   "title": "勇士连",
   "year": "2022",
@@ -4729,6 +5591,29 @@
   ],
   "url": "https://movie.douban.com/subject/36097627/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2880670027.jpg"
+ },
+ {
+  "id": "30481973",
+  "title": "决胜时刻",
+  "year": "2019",
+  "rate": "6.4",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "传记",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "黄建新",
+   "宁海强"
+  ],
+  "actors": [
+   "唐国强",
+   "刘劲"
+  ],
+  "url": "https://movie.douban.com/subject/30481973/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2568497857.jpg"
  },
  {
   "id": "26873799",
@@ -4782,6 +5667,28 @@
   ],
   "url": "https://movie.douban.com/subject/3291930/",
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2161629765.jpg"
+ },
+ {
+  "id": "3558647",
+  "title": "可爱的中国",
+  "year": "2009",
+  "rate": "6.4",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "传记",
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "胡雪杨"
+  ],
+  "actors": [
+   "任程伟",
+   "张晓林"
+  ],
+  "url": "https://movie.douban.com/subject/3558647/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2654305433.jpg"
  },
  {
   "id": "1465829",
@@ -4838,6 +5745,27 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1452235008.jpg"
  },
  {
+  "id": "2279614",
+  "title": "曾克林出关",
+  "year": "2004",
+  "rate": "6.4",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "安澜"
+  ],
+  "actors": [
+   "刘旭",
+   "刘长纯"
+  ],
+  "url": "https://movie.douban.com/subject/2279614/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2436368515.jpg"
+ },
+ {
   "id": "1299179",
   "title": "百色起义",
   "year": "1989",
@@ -4860,6 +5788,28 @@
   ],
   "url": "https://movie.douban.com/subject/1299179/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2925763640.jpg"
+ },
+ {
+  "id": "1302198",
+  "title": "沸腾的群山",
+  "year": "1976",
+  "rate": "6.4",
+  "region": "中国大陆",
+  "types": [
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "陈方千",
+   "干学伟",
+   "李伟"
+  ],
+  "actors": [
+   "张连文",
+   "石宝光"
+  ],
+  "url": "https://movie.douban.com/subject/1302198/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2532641978.jpg"
  },
  {
   "id": "36399580",
@@ -4996,6 +5946,48 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1902795588.jpg"
  },
  {
+  "id": "11627074",
+  "title": "扎西1935",
+  "year": "2012",
+  "rate": "6.3",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史",
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "张夷非"
+  ],
+  "actors": [
+   "王霙",
+   "白凡"
+  ],
+  "url": "https://movie.douban.com/subject/11627074/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p1888445234.jpg"
+ },
+ {
+  "id": "6717600",
+  "title": "生死密电",
+  "year": "2011",
+  "rate": "6.3",
+  "region": "中国大陆",
+  "types": [
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "毛小睿"
+  ],
+  "actors": [
+   "李嘉诺",
+   "钱波"
+  ],
+  "url": "https://movie.douban.com/subject/6717600/",
+  "cover": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p2467201881.jpg"
+ },
+ {
   "id": "1924742",
   "title": "走出西柏坡",
   "year": "2001",
@@ -5021,6 +6013,26 @@
   ],
   "url": "https://movie.douban.com/subject/1924742/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1320957330.jpg"
+ },
+ {
+  "id": "1305470",
+  "title": "济南战役",
+  "year": "1979",
+  "rate": "6.3",
+  "region": "中国大陆",
+  "types": [
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "朱文顺"
+  ],
+  "actors": [
+   "郭振清",
+   "袁耀东"
+  ],
+  "url": "https://movie.douban.com/subject/1305470/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2570143814.jpg"
  },
  {
   "id": "35295960",
@@ -5074,6 +6086,46 @@
   ],
   "url": "https://movie.douban.com/subject/26431412/",
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2363435535.jpg"
+ },
+ {
+  "id": "26898859",
+  "title": "无效申请",
+  "year": "2016",
+  "rate": "6.2",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "张馨"
+  ],
+  "actors": [
+   "丁海峰",
+   "孙涛"
+  ],
+  "url": "https://movie.douban.com/subject/26898859/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2664780479.jpg"
+ },
+ {
+  "id": "2158656",
+  "title": "无懈可击",
+  "year": "2007",
+  "rate": "6.2",
+  "region": "中国大陆",
+  "types": [
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "朱洪波"
+  ],
+  "actors": [
+   "戚跡",
+   "高露"
+  ],
+  "url": "https://movie.douban.com/subject/2158656/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2642831580.jpg"
  },
  {
   "id": "1455979",
@@ -5254,6 +6306,25 @@
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2874372955.jpg"
  },
  {
+  "id": "6714122",
+  "title": "一号档案守护者",
+  "year": "2011",
+  "rate": "6.1",
+  "region": "中国大陆",
+  "types": [
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "吴兵"
+  ],
+  "actors": [
+   "任帅"
+  ],
+  "url": "https://movie.douban.com/subject/6714122/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2543857990.jpg"
+ },
+ {
   "id": "4073876",
   "title": "铁流1949",
   "year": "2009",
@@ -5277,6 +6348,28 @@
   ],
   "url": "https://movie.douban.com/subject/4073876/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2621746287.jpg"
+ },
+ {
+  "id": "26574965",
+  "title": "那些女人",
+  "year": "2018",
+  "rate": "6.0",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "吴贻弓",
+   "江平",
+   "李作楠"
+  ],
+  "actors": [
+   "何赛飞",
+   "胡可"
+  ],
+  "url": "https://movie.douban.com/subject/26574965/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2530146643.jpg"
  },
  {
   "id": "26385746",
@@ -5357,6 +6450,93 @@
   ],
   "url": "https://movie.douban.com/subject/3078390/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2212075889.jpg"
+ },
+ {
+  "id": "2252751",
+  "title": "邓小平1928",
+  "year": "2004",
+  "rate": "6.0",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "传记"
+  ],
+  "duration": "",
+  "directors": [
+   "李歇浦"
+  ],
+  "actors": [
+   "安荣生",
+   "余文乐"
+  ],
+  "url": "https://movie.douban.com/subject/2252751/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2388198378.jpg"
+ },
+ {
+  "id": "35424896",
+  "title": "孤星计划",
+  "year": "2024",
+  "rate": "5.9",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "悬疑"
+  ],
+  "duration": "",
+  "directors": [
+   "徐展雄"
+  ],
+  "actors": [
+   "王源",
+   "张雪迎"
+  ],
+  "url": "https://movie.douban.com/subject/35424896/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2916051503.jpg"
+ },
+ {
+  "id": "24298770",
+  "title": "一号目标",
+  "year": "2014",
+  "rate": "5.9",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "动作",
+   "悬疑"
+  ],
+  "duration": "",
+  "directors": [
+   "翟俊杰",
+   "翟小兴"
+  ],
+  "actors": [
+   "蒋勤勤",
+   "刘小锋"
+  ],
+  "url": "https://movie.douban.com/subject/24298770/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2185055627.jpg"
+ },
+ {
+  "id": "3737117",
+  "title": "秋喜",
+  "year": "2009",
+  "rate": "5.9",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "悬疑",
+   "惊悚"
+  ],
+  "duration": "",
+  "directors": [
+   "孙周"
+  ],
+  "actors": [
+   "郭晓东",
+   "孙淳"
+  ],
+  "url": "https://movie.douban.com/subject/3737117/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2375014807.jpg"
  },
  {
   "id": "2214084",
@@ -5533,6 +6713,27 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2517581793.jpg"
  },
  {
+  "id": "37242440",
+  "title": "惊蛰无声",
+  "year": "2026",
+  "rate": "5.7",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "犯罪"
+  ],
+  "duration": "",
+  "directors": [
+   "张艺谋"
+  ],
+  "actors": [
+   "易烊千玺",
+   "朱一龙"
+  ],
+  "url": "https://movie.douban.com/subject/37242440/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2929759786.jpg"
+ },
+ {
   "id": "30181250",
   "title": "封神第二部：战火西岐",
   "year": "2025",
@@ -5558,6 +6759,27 @@
   ],
   "url": "https://movie.douban.com/subject/30181250/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2917559392.jpg"
+ },
+ {
+  "id": "35275659",
+  "title": "望道",
+  "year": "2023",
+  "rate": "5.7",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "侯咏"
+  ],
+  "actors": [
+   "刘烨",
+   "胡军"
+  ],
+  "url": "https://movie.douban.com/subject/35275659/",
+  "cover": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p2888374121.jpg"
  },
  {
   "id": "35231416",
@@ -5755,6 +6977,46 @@
   "cover": "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2199637691.jpg"
  },
  {
+  "id": "25919944",
+  "title": "津门三少爷",
+  "year": "2014",
+  "rate": "5.6",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "马惠武"
+  ],
+  "actors": [
+   "王靖宇",
+   "李栋"
+  ],
+  "url": "https://movie.douban.com/subject/25919944/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2364685277.jpg"
+ },
+ {
+  "id": "4926002",
+  "title": "举起手来2：追击阿多丸号",
+  "year": "2010",
+  "rate": "5.6",
+  "region": "中国大陆",
+  "types": [
+   "喜剧"
+  ],
+  "duration": "",
+  "directors": [
+   "冯小宁"
+  ],
+  "actors": [
+   "潘长江",
+   "郭达"
+  ],
+  "url": "https://movie.douban.com/subject/4926002/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p608078423.jpg"
+ },
+ {
   "id": "1947091",
   "title": "三国之见龙卸甲",
   "year": "2008",
@@ -5925,6 +7187,26 @@
   ],
   "url": "https://movie.douban.com/subject/21357362/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1884684938.jpg"
+ },
+ {
+  "id": "3562446",
+  "title": "东风雨",
+  "year": "2010",
+  "rate": "5.5",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "柳云龙"
+  ],
+  "actors": [
+   "柳云龙",
+   "范冰冰"
+  ],
+  "url": "https://movie.douban.com/subject/3562446/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p767044808.jpg"
  },
  {
   "id": "35017085",
@@ -6154,6 +7436,47 @@
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2462377155.jpg"
  },
  {
+  "id": "6521844",
+  "title": "杨成武强攻东团堡",
+  "year": "2008",
+  "rate": "5.2",
+  "region": "中国大陆",
+  "types": [
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "张玉中"
+  ],
+  "actors": [
+   "宋佳伦",
+   "赵子琪"
+  ],
+  "url": "https://movie.douban.com/subject/6521844/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2444725495.jpg"
+ },
+ {
+  "id": "30123879",
+  "title": "刀尖",
+  "year": "2023",
+  "rate": "5.1",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "悬疑"
+  ],
+  "duration": "",
+  "directors": [
+   "高群书"
+  ],
+  "actors": [
+   "张译",
+   "黄志忠"
+  ],
+  "url": "https://movie.douban.com/subject/30123879/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2899757820.jpg"
+ },
+ {
   "id": "35814905",
   "title": "烽火地雷战",
   "year": "2022",
@@ -6227,6 +7550,90 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2376859070.jpg"
  },
  {
+  "id": "26389069",
+  "title": "铁道飞虎",
+  "year": "2016",
+  "rate": "5.1",
+  "region": "中国大陆",
+  "types": [
+   "喜剧",
+   "动作"
+  ],
+  "duration": "",
+  "directors": [
+   "丁晟"
+  ],
+  "actors": [
+   "成龙",
+   "黄子韬"
+  ],
+  "url": "https://movie.douban.com/subject/26389069/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2404720316.jpg"
+ },
+ {
+  "id": "10746136",
+  "title": "忠诚与背叛",
+  "year": "2012",
+  "rate": "5.1",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "张玉中"
+  ],
+  "actors": [
+   "刘之冰",
+   "郭晓东"
+  ],
+  "url": "https://movie.douban.com/subject/10746136/",
+  "cover": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p1578226021.jpg"
+ },
+ {
+  "id": "35371629",
+  "title": "维和防暴队",
+  "year": "2024",
+  "rate": "5.0",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "动作"
+  ],
+  "duration": "",
+  "directors": [
+   "李达超"
+  ],
+  "actors": [
+   "黄景瑜",
+   "王一博"
+  ],
+  "url": "https://movie.douban.com/subject/35371629/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2907613569.jpg"
+ },
+ {
+  "id": "30214261",
+  "title": "一百零八",
+  "year": "2019",
+  "rate": "5.0",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "爱情"
+  ],
+  "duration": "",
+  "directors": [
+   "孔嘉欢"
+  ],
+  "actors": [
+   "吕星辰",
+   "董凡"
+  ],
+  "url": "https://movie.douban.com/subject/30214261/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2646758688.jpg"
+ },
+ {
   "id": "26753020",
   "title": "空天猎",
   "year": "2017",
@@ -6251,6 +7658,21 @@
   ],
   "url": "https://movie.douban.com/subject/26753020/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2499163778.jpg"
+ },
+ {
+  "id": "25848267",
+  "title": "马本斋和他的母亲",
+  "year": "2014",
+  "rate": "5.0",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [],
+  "actors": [],
+  "url": "https://movie.douban.com/subject/25848267/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2485971475.jpg"
  },
  {
   "id": "35369572",
@@ -6325,6 +7747,28 @@
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2571441424.jpg"
  },
  {
+  "id": "35391267",
+  "title": "暴风",
+  "year": "2023",
+  "rate": "4.7",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "动作",
+   "悬疑"
+  ],
+  "duration": "",
+  "directors": [
+   "陈嘉上"
+  ],
+  "actors": [
+   "陈伟霆",
+   "王千源"
+  ],
+  "url": "https://movie.douban.com/subject/35391267/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2890001019.jpg"
+ },
+ {
   "id": "34961646",
   "title": "八百彪兵奔北坡",
   "year": "2020",
@@ -6349,6 +7793,27 @@
   ],
   "url": "https://movie.douban.com/subject/34961646/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2586289198.jpg"
+ },
+ {
+  "id": "3778238",
+  "title": "歼十出击",
+  "year": "2011",
+  "rate": "4.7",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "动作"
+  ],
+  "duration": "",
+  "directors": [
+   "宁海强"
+  ],
+  "actors": [
+   "王斑",
+   "李光洁"
+  ],
+  "url": "https://movie.douban.com/subject/3778238/",
+  "cover": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p936656881.jpg"
  },
  {
   "id": "2988163",
@@ -6424,6 +7889,27 @@
   ],
   "url": "https://movie.douban.com/subject/30413195/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2589453472.jpg"
+ },
+ {
+  "id": "25743807",
+  "title": "王牌",
+  "year": "2014",
+  "rate": "4.6",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "悬疑"
+  ],
+  "duration": "",
+  "directors": [
+   "范建浍"
+  ],
+  "actors": [
+   "林志玲",
+   "梁家辉"
+  ],
+  "url": "https://movie.douban.com/subject/25743807/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2213350249.jpg"
  },
  {
   "id": "24530628",
@@ -7150,6 +8636,48 @@
   "cover": "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2894040751.jpg"
  },
  {
+  "id": "25820616",
+  "title": "横财局中局",
+  "year": "2019",
+  "rate": "3.0",
+  "region": "中国大陆",
+  "types": [
+   "喜剧",
+   "悬疑"
+  ],
+  "duration": "",
+  "directors": [
+   "陈建勇"
+  ],
+  "actors": [
+   "黄圣依",
+   "聂远"
+  ],
+  "url": "https://movie.douban.com/subject/25820616/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2577589385.jpg"
+ },
+ {
+  "id": "5364905",
+  "title": "天机·富春山居图",
+  "year": "2013",
+  "rate": "3.0",
+  "region": "中国大陆",
+  "types": [
+   "动作",
+   "冒险"
+  ],
+  "duration": "",
+  "directors": [
+   "孙健君"
+  ],
+  "actors": [
+   "刘德华",
+   "林志玲"
+  ],
+  "url": "https://movie.douban.com/subject/5364905/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p1978939367.jpg"
+ },
+ {
   "id": "26581837",
   "title": "上海堡垒",
   "year": "2019",
@@ -7201,6 +8729,28 @@
   ],
   "url": "https://movie.douban.com/subject/25869685/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2183479290.jpg"
+ },
+ {
+  "id": "24525721",
+  "title": "夺樽",
+  "year": "2014",
+  "rate": "2.9",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "动作"
+  ],
+  "duration": "",
+  "directors": [
+   "张新亚",
+   "陈晓雷"
+  ],
+  "actors": [
+   "王洪祥",
+   "翁家明"
+  ],
+  "url": "https://movie.douban.com/subject/24525721/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2169953766.jpg"
  },
  {
   "id": "26331700",
@@ -7863,6 +9413,28 @@
   "cover": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2669678646.jpg"
  },
  {
+  "id": "35613344",
+  "title": "王良军长",
+  "year": "2021",
+  "rate": "",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史",
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "顾其铭"
+  ],
+  "actors": [
+   "战立国",
+   "栾浚威"
+  ],
+  "url": "https://movie.douban.com/subject/35613344/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2688695114.jpg"
+ },
+ {
   "id": "35225846",
   "title": "最可爱的人",
   "year": "2020",
@@ -7915,6 +9487,69 @@
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2624837559.jpg"
  },
  {
+  "id": "35015974",
+  "title": "狼鹰",
+  "year": "2020",
+  "rate": "",
+  "region": "中国大陆",
+  "types": [
+   "动作",
+   "犯罪"
+  ],
+  "duration": "",
+  "directors": [
+   "许永昌"
+  ],
+  "actors": [
+   "姜艺声",
+   "申奥"
+  ],
+  "url": "https://movie.douban.com/subject/35015974/",
+  "cover": "https://img2.doubanio.com/view/photo/m_ratio_poster/public/p2608202541.jpg"
+ },
+ {
+  "id": "35234585",
+  "title": "夺命狙击2",
+  "year": "2020",
+  "rate": "",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "历史",
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "赵勇"
+  ],
+  "actors": [
+   "袁福福",
+   "熊玉婷"
+  ],
+  "url": "https://movie.douban.com/subject/35234585/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2628488134.jpg"
+ },
+ {
+  "id": "34902518",
+  "title": "疾风正劲",
+  "year": "2020",
+  "rate": "",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "旭泽"
+  ],
+  "actors": [
+   "牧东",
+   "张何昊臻"
+  ],
+  "url": "https://movie.douban.com/subject/34902518/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2587867422.jpg"
+ },
+ {
   "id": "34845508",
   "title": "大汉十三将2烽火边城",
   "year": "2019",
@@ -7939,5 +9574,109 @@
   ],
   "url": "https://movie.douban.com/subject/34845508/",
   "cover": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2573825683.jpg"
+ },
+ {
+  "id": "30391333",
+  "title": "十八勇士",
+  "year": "2018",
+  "rate": "",
+  "region": "中国大陆",
+  "types": [
+   "历史",
+   "战争"
+  ],
+  "duration": "",
+  "directors": [
+   "苑本立"
+  ],
+  "actors": [
+   "宋春丽",
+   "宋楚炎"
+  ],
+  "url": "https://movie.douban.com/subject/30391333/",
+  "cover": "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2667251515.jpg"
+ },
+ {
+  "id": "35043210",
+  "title": "火线青春",
+  "year": "2017",
+  "rate": "",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "彭澎",
+   "兰欣"
+  ],
+  "actors": [
+   "于欣禾",
+   "吴军"
+  ],
+  "url": "https://movie.douban.com/subject/35043210/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2667248183.jpg"
+ },
+ {
+  "id": "25941019",
+  "title": "情比山高",
+  "year": "2015",
+  "rate": "",
+  "region": "中国大陆 中国台湾 英国",
+  "types": [
+   "剧情",
+   "爱情"
+  ],
+  "duration": "",
+  "directors": [
+   "王艺"
+  ],
+  "actors": [
+   "寇世勋",
+   "刘筱筱"
+  ],
+  "url": "https://movie.douban.com/subject/25941019/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2283280237.jpg"
+ },
+ {
+  "id": "6838495",
+  "title": "民的1911",
+  "year": "2011",
+  "rate": "",
+  "region": "中国大陆",
+  "types": [
+   "剧情",
+   "动画",
+   "历史"
+  ],
+  "duration": "",
+  "directors": [
+   "鲁艺"
+  ],
+  "actors": [
+   "陈浩(配音导演)"
+  ],
+  "url": "https://movie.douban.com/subject/6838495/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p1222506222.jpg"
+ },
+ {
+  "id": "3168809",
+  "title": "战友无声",
+  "year": "2007",
+  "rate": "",
+  "region": "中国大陆",
+  "types": [
+   "剧情"
+  ],
+  "duration": "",
+  "directors": [
+   "何伟"
+  ],
+  "actors": [
+   "王立秋",
+   "李显伟"
+  ],
+  "url": "https://movie.douban.com/subject/3168809/",
+  "cover": "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p2901949973.jpg"
  }
 ]

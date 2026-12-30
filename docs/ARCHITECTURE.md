@@ -6,6 +6,7 @@
                  ┌─────────────────────── 数据管线（离线，scripts/）───────────────────────┐
                  │                                                                          │
   豆瓣 选影视 ──▶ fetch_douban.py ──▶ war-movies.json / war-tv.json ──▶ api/war-*.json      │
+  豆瓣 军旅/抗战/谍战/革命 ─▶ fetch_douban_tags.py（增量合并）──┘                             │
   3 条多仓   ──▶ harvest_sources.py ─▶ probe_sources.py ─▶ 21 个可用采集源（写入 SOURCES）  │
                  │                                                │                         │
                  │                    refilter_all.py ──▶ merge_play.py ──▶ api/play.json   │
@@ -30,10 +31,11 @@ TVBox 侧只认两样东西：**订阅配置**（`tvbox-vN.json`）和**站点�
 
 | 脚本 | 输入 | 输出 | 说明 |
 |---|---|---|---|
-| `fetch_douban.py movie\|tv` | 豆瓣选影视 + subject_abstract | `war-*.json`、`api/war-*.json` | 抓列表→取摘要→清洗（地区/战争标签）→按评分排序 |
+| `fetch_douban.py movie\|tv` | 豆瓣选影视 + subject_abstract | `war-*.json`、`api/war-*.json` | 抓列表→取摘要→清洗（地区/战争标签）→按评分排序（基础「战争」口径） |
+| `fetch_douban_tags.py` | 豆瓣移动端选影视（军旅/抗战/谍战/革命） | 增量合并进 `war-*.json`、`api/war-*.json` | 抓新题材标签→地区/类型过滤→按 id 与同名同年去重→合并排序；`--dry-run` 预览、`--cache` 复用原始抓取 |
 | `harvest_sources.py` | 3 条多仓入口 | `cms_apis.json`（默认 `/tmp/tvbox-pipeline/`） | 展开多仓、抽 type 0/1/2/4 的 http 接口 |
 | `probe_sources.py` | `cms_apis.json` | `probe_results.json` | 规范化去重 + 并发探测可用性 |
-| `refilter_all.py` | 线上 `/debug/refilter` | `refilter_all.json` | 云端并发重筛全部 511 部（主方案） |
+| `refilter_all.py` | 线上 `/debug/refilter` | `refilter_all.json` | 云端并发重筛（`--only-missing` 只筛 `play.json` 缺的 id） |
 | `resolve_play.py movie\|tv` | `war-*.json` | 合并写 `api/play.json` | 离线 21 源解析（脱离线上服务的补跑方案） |
 | `merge_play.py` | `refilter_all.json` + 旧 `play.json` | `api/play.json` | 取并集、打印覆盖率/来源分布/缺源片单 |
 | `build_config.py --version N` | 现有最高版本 `tvbox-vN.json` | `tvbox-v(N+1).json`、`urls.txt` | 替换首页站点 api、换文件名绕缓存 |
@@ -130,4 +132,4 @@ TVBox 侧只认两样东西：**订阅配置**（`tvbox-vN.json`）和**站点�
 | `tvbox-vN` 每次换文件名 | TVBox 按 URL 缓存配置，原地改内容客户端看不到 |
 | 站点 api 走自有托管而非 jsDelivr | jsDelivr 国内不稳（SSL 失败），曾导致「没找到数据」 |
 | 采集源以「云端可达 + 搜索正常」双筛 | 本地通不等于托管环境通；部分源搜索失效会返回乱数据 |
-| 首页只留 1 个动态站点 | 6 个分类标签已能覆盖全部 511 部，多站点只会让用户来回切 |
+| 首页只留 1 个动态站点 | 6 个分类标签已能覆盖全部 858 部，多站点只会让用户来回切 |
