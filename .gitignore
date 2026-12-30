@@ -2,3 +2,5 @@
 .DS_Store
 tools/
 .wbapp_*.genie
+__pycache__/
+*.pyc

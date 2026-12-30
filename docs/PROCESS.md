@@ -1,0 +1,123 @@
+# 需求演进与处理记录（PROCESS）
+
+按时间顺序记录：用户提了什么 → 我怎么判断 → 做了什么 → 产出/结果。对应 git 历史里的 10 个提交。
+
+## 0. 起点：从多仓订阅里「提取国产战争片」
+
+**用户**：给播放仓地址，要求「提取出所有的国产战争片，整合成一个我自己的播放仓地址，发布到 GitHub」。
+
+**判断**：
+- 上游 `wxrjck/-YSC-/main/yx.txt` 是多仓订阅（10 条线路，去重后 4 类：饭太硬/肥猫/摸鱼儿/王二小）。
+- 配置里 `sites` 全是 `csp_*Guard` 的 jar 爬虫，**没有任何影片/分类数据**；本机无 Java 也跑不了 jar。
+- 所以「提取战争片」不能从仓里做，改为从豆瓣「选影视」拉片单。
+
+**做法**：
+1. `movie.douban.com/j/new_search_subjects`（tags=电影,战争,中国大陆，排序 T/S/R/U 多轮分页）→ 320 条。
+2. 逐条 `j/subject_abstract` 校验：地区属中国大陆/香港/台湾 且 types 含「战争」→ 清洗掉 9 部外国片 → **311 部**。
+3. 生成 `war-movies.json`、可读片单 `国产战争片.md`。
+4. 用摸鱼线路配置（`spider` + 53 个 `searchable` 站点）拼出 `tvbox.json`，保留 jar 以匹配 `api`。
+5. `gh repo create tvbox-cn-war-movies --public --push` 发布，验证 raw / gh-proxy / jsDelivr 均 200。
+
+**产出**：`war-movies.json`、`tvbox.json`(v1)、`piandan.json`、`国产战争片.md`、`urls.txt`、`README.md`
+→ 提交 `0306f9e`；脚本留档 `scripts/legacy/build_static_repo.py`。
+
+## 1. 「订阅加载后要能看到所有节目列表」
+
+**做法（v2）**：`piandan.json`（csp_PianDan）首页依赖豆瓣实时接口，不保证全量 → 直接造一份静态点播数据：
+- `vod.json`：苹果CMS JSON 格式，`pagecount=1`、`total=311`、`list` 全量 311 部；
+- 首页站点换成 type 1 静态站点 `WarList`（`indexs:1`，`style:list` 文字列表）。
+
+**产出**：`vod.json`、更新 `tvbox.json`
+→ 提交 `b7a6b7f`；脚本 `scripts/legacy/build_vod.py`。
+
+## 2. 「并没有看到所有的列表」（截图里是豆瓣默认片单）
+
+**判断**：截图分类是「热门电影/热播剧集/电影筛选」、海报「豆瓣热播」→ 客户端用的是**缓存旧配置**，且首页取 `sites[0]`，而当时 `sites[0]` 还是 `csp_PianDan`。
+
+**做法**：
+- `sites[0]` 固定为静态全片单站点、移除 `csp_PianDan`；
+- 新增 `tvbox-full.json`（同内容、新文件名）强制绕开 TVBox 配置缓存；
+- `urls.txt`、README 同步；刷新 jsDelivr 缓存。
+
+**产出**：`tvbox-full.json`（后并入 v3 方案）
+→ 提交 `23239c7`、`b7a6b7f` 一带。
+
+## 3. 「找不到数据 / 一次性加载 300 多部太慢」
+
+**诊断**（两条叠加）：
+1. 站点 `api` 走 `cdn.jsdelivr.net`，本机复测就 `SSL_ERROR_SYSCALL`；国内盒子访问该 CDN 不稳 → 请求失败 = 「没找到数据」。
+2. `vod.json` 231KB / 311 部一次加载，gh-proxy 实测 3~4 秒，盒子易超时。
+
+**做法（v3）**：
+- 把 311 部切成 `vod-1..8.json`（每组 40 部、约 30KB），生成 8 个 type 1 分组站点（`1/8`~`8/8`）；
+- 站点 api 全改走 `gh-proxy.org/https://raw.githubusercontent.com/...`；
+- 去掉 `style=list` 改回海报墙；新增 `tvbox-v3.json` 换名绕缓存。
+
+**结果**：首页能正常出 40 部，但用户反馈「只能看到第一个分组」——TVBox 首页只显示 `indexs:1` 的站点，其余 7 组要切换站点才看得到；静态文件又无法让一个站点内切 8 组（分页/分类参数无效）。
+→ 提交 `481066f`、`6982db2`；脚本 `scripts/legacy/split_vod.py`。
+
+## 4. 转方案：部署动态 API（v4）
+
+与用户确认后：**不再纯静态，写一个 Node 动态服务托管在 WorkBuddy**。
+
+**做法**：
+- 写 `api/server.js`（Node 原生 `http`，零依赖），实现苹果CMS 兼容接口：
+  - `ac=list` → 分类列表
+  - `ac=videolist&t=<分类>&pg=<页>` → 每页 20 部分页
+  - `ids=<豆瓣id>` → 精确详情
+  - `wd=<关键词>` → 片名/导演/主演搜索
+- 用 WorkBuddy「发布为应用」技能部署 → `https://war-movies-vod.app.workbuddy.host`（域名前缀 `war-movies-vod`，带 `sharecode=GURUV55JD7`）。
+  - 查过 FongMi 源码：`SiteApi` 用 OkHttp `addQueryParameter` 追加 `ac/t/pg/ids/wd`，**会保留已有 query**，所以把 sharecode 固定写在 api 上可行。
+- `tvbox-v4.json`：1 个动态站点 + 53 个搜索站点。
+- 事故：提交时把工作区里的 `tools/tsboot`（含 keystore）与 `.genie` 标记带进了公开仓库 → `git rm --cached` + `filter-branch` 清历史 + `push --force`，本地文件保留，`.gitignore` 加 `tools/`、`.wbapp_*.genie`。
+
+→ 提交 `6edc87d`、`839e5e7`。
+
+## 5. 「点开详情显示暂无播放数据」（v5）
+
+**原因**：接口只返回影片元数据，`vod_play_from`/`vod_play_url` 为空。
+
+**做法**：
+- 探测公开苹果CMS 采集源（`?ac=videolist&wd=<片名>` 搜索）：非凡/如意/红牛/百度/光速/360/金鹰 等可用；量子/暴风/电影天堂/樱花/速播/极速/天空/卧龙 等从云端超时或 CF 拦。
+- `scripts/resolve_play.py`（当时 7 源）离线预解析 311 部 → `api/play.json`（287 部命中，每部 1~5 条 m3u8）。
+- `server.js` 增加运行时兜底：`play.json` 没有的影片，详情请求时并发查 25 个源（5s 超时）+ 内存缓存。
+- 验证：抽测 m3u8 返回 200 可播；《大决战之辽沈战役》返回 4 条线路。
+
+**覆盖**：298/311，剩 13 部冷门老片无源。
+→ 提交 `b7f351e`。
+
+## 6. 「要包含电视剧；按年代分组，电影 3 组、剧集 3 组」（v6）
+
+**做法**：
+- 豆瓣 `电视剧,战争,中国大陆` 等标签抓到 200 条（该标签上限 200），摘要清洗后 200 部（大陆 199、台湾 1）。
+- `server.js` 重写：读两份数据（`war-movies.json` + `war-tv.json`），分组改为年代 6 组：
+  电影 ≤1979(62) / 1980–1999(60) / ≥2000(189)，剧集 ≤2009(65) / 2010–2019(105) / ≥2020(30)。
+- 剧集预解析：`resolve_tv.py` 每部最多 3 条线路、保留完整分集串（`第01集$url#...`）。
+- `play.json` 合并电影 + 剧集 = 472 部，重新部署，`tvbox-v6.json`。
+
+**说明**：豆瓣「战争」标签含《情深深雨濛濛》《三国演义》等，按标签原样收录。
+→ 提交 `037e2fb`。
+
+## 7. 追加三条多仓线路，重筛播放源，优先饭太硬（v7）
+
+**用户**：给了小盒子 `http://xhztv.top/dc/`、游魂 `https://www.iyouhun.com/tv/dc`、拾光 `http://xmbjm.fh4u.org/dc.txt`，要求优先用饭太硬，尽量并发。
+
+**做法**：
+1. `scripts/harvest_sources.py`：16 线程抓 3 条多仓共 96 条线路配置 → 提取 91 个 CMS 接口（`/tmp/tvbox-pipeline/cms_apis.json`）。
+2. `scripts/probe_sources.py`：16 线程探测；再补测乱码词识别「搜索失效」源（建安/最大）。最终 **21 个可用源**，多数剩余源从云端超时/被 CF 拦。
+3. 饭太硬调查：`https://www.iyouhun.com/tv/fty` 的 49 个站点全是 `csp_*Guard`（dex + so + .guard，仅 Android），**无 CMS JSON** → 接不进 API；改为把该线路写进 `urls.txt` 作为独立多仓。
+4. `server.js` `SOURCES` 换成 21 源有序列表，新增 `/debug/refilter`（按优先级对每个 id 并发查全部源，返回 `{from,url}`）与 `/debug/sources`。
+5. `scripts/refilter_all.py`：4 并发 × 10 个一批，在**云端**把 511 部重筛（约 99 秒），`scripts/merge_play.py` 合并进 `api/play.json`：
+   - 电影每部最多 5 线路（同源 ≤2），剧集每部最多 3 线路；
+   - **496/511 有源**（电影 299/311、剧集 197/200），比 v6 的 472 多 24 部；
+   - 抽检 16 个源首条 m3u8 全部 200。
+6. 重新部署，`tvbox-v7.json`，README/urls 同步。
+
+→ 提交 `1141a3d`。
+
+## 未完成 / 已知限制
+
+- 15 部仍无源（片单见 `AGENTS.md` / `docs/SOURCES.md`），靠详情页「快速搜索」兜底。
+- 剧集数量被豆瓣标签上限卡在 200，要扩量需换数据口径。
+- API 托管在 WorkBuddy，需保持在线；失效时在「设置—数据管理—应用」重新发布。
+- 仓内 53 个 `csp_*Guard` 站点依赖第三方 jar（摸鱼线路），上游失效则这批站点不可用；首页动态站点不受影响。
