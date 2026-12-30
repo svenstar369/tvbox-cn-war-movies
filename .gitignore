@@ -1,2 +1,4 @@
 .workbuddy/
 .DS_Store
+tools/
+.wbapp_*.genie
