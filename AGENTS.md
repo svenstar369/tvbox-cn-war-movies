@@ -16,7 +16,7 @@
 
 ## 红线（必须遵守）
 
-1. **不要提交** `tools/`、`.wbapp_*.genie`、`.workbuddy/`、任何 keystore/密钥。历史上误提交过 `tools/tsboot`（含 keystore）到公开仓库，已用 `filter-branch` 清理并强推，别重演。这些已在 `.gitignore`。
+1. **不要提交** `tools/`、`.wbapp_*.genie`、`.workbuddy/`、任何 keystore/密钥/APK/真实内网（tailnet）地址。历史上误提交过 `tools/tsboot`（含 keystore）到公开仓库，已用 `filter-branch` 清理并强推，别重演。这些已在 `.gitignore`（`tools/`、`*.keystore`、`*.jks`、`*.apk`、`*.idsig`）。`keepalive/` 是**脱敏公开版**源码：本机构建与签名材料仍留在 `tools/tsboot/`（被忽略），同步到 `keepalive/` 时必须脱掉真实 IP 与口令。
 2. **不要改 `api/server.js` 里的 `SOURCES` 顺序却不改 `scripts/resolve_play.py`**：两处源列表与优先级必须一致。
 3. **不要原地改旧版 `tvbox-vN.json`**：TVBox 按 URL 缓存配置。任何配置改动都**新增一个版本号文件名**（`scripts/build_config.py --version N+1`），并让 `urls.txt` / `README.md` 指向新文件。
 4. 公开仓库里不要放个人隐私、token、内网地址；`sharecode` 是公开订阅参数，可以留。
@@ -36,6 +36,7 @@
 | `国产战争片.md` | 按评分排序的可读片单（电影） |
 | `scripts/` | 数据管线（Python 3 标准库 + curl）；索引见 `scripts/README.md` |
 | `docs/` | `PROCESS.md`（需求演进与处理记录）、`ARCHITECTURE.md`（数据流/接口/结构）、`SOURCES.md`（采集源清单与筛选结论） |
+| `keepalive/` | 盒子运维工具（脱敏公开版）：`tsboot/v2/`（保活应用 2.2 源码+测试+构建脚本）、`tsboot/v1/`（1.5 归档）、`ysc_push.sh`（影视仓 adb 推送）；说明见 `keepalive/README.md` |
 | `README.md` | 面向用户的说明（订阅地址、分组、口径） |
 
 ## 当前分组（硬编码在 `api/server.js` 的 `GROUP_DEFS`）
@@ -106,6 +107,37 @@ python3 scripts/build_config.py --version 8          # 生成 tvbox-v8.json + �
   - `https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/tvbox-v8.json`
   - `https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/refs/heads/main/tvbox-v8.json`
   - `https://cdn.jsdelivr.net/gh/svenstar369/tvbox-cn-war-movies@main/tvbox-v8.json`
+
+### 5. 给影视仓（YSC）盒子推仓库/线路（adb，免手点手机网页）
+
+影视仓 6.2.19（包名 `com.huawei.himovceie`）启动后会在进程内起 NanoHTTPD（默认端口 `9978`，被占则 `9979..9999`），网页 `http://<盒子IP>:9978/` 的「仓库/线路推送」按钮就是：
+
+```
+POST /action   (application/x-www-form-urlencoded)
+do=pushStore&pushStore_name=<仓库名>&pushStore_url=<多仓地址>
+```
+（另有 `do=push&url=<配置地址>`、`do=livePush&live_name=&live_address=`、`do=search&word=`）
+
+用 adb 注入（`keepalive/ysc_push.sh`，已脱敏入库；本机在用的 `tools/ysc_push.sh` 内容相同）：
+
+```bash
+keepalive/ysc_push.sh <盒子IP>:5555 "🎖️国产战争片┃自建仓" \
+  "https://gh-proxy.org/https://raw.githubusercontent.com/svenstar369/tvbox-cn-war-movies/main/urls.txt"
+```
+
+要点/坑：
+- **必须先打开电视端「配置」弹窗**（带扫码远程推送 + 仓库列表 + 输入名字/输入推送链接 的界面）：`/action` 只是往进程内事件总线投递 `TYPE_STORE_PUSH=14`，由该弹窗消费；弹窗没开会返回 `ok` 但事件被丢弃。脚本会自动 `uiautomator dump` 定位并点开「配置」。
+- 推送成功后条目追加在仓库列表**最底部**（列表只显示 5 行，需下滑才看得到；重启 App 仍保留）。同一条可重复追加，没有去重；`tools/ysc_push.sh` 不做查重。
+- `pushStore` 不校验地址可达性，只把 名称+URL 写进列表。**盒子网络实测 `raw.githubusercontent.com:443` 超时**，`cdn.jsdelivr.net`、`gh-proxy.org`、`war-movies-vod.app.workbuddy.host` 可达；推送的 URL 及仓内线路地址都要用可达镜像（gh-proxy 对 `main/` 与 `refs/heads/main/` 两种写法都通）。
+- 该版本 APK 是 dex2c 壳（`assets/9a51d137.bin` + `libnc.so` 解密加载），主业务类（`PushActivity` 等）反编译不到，但 `x1/*` 服务代码可直接读；`PushActivity` / `SettingActivity` 不导出，`am start` 进不去，只能点首页按钮或用 uiautomator 定位。
+- 推送服务随 App 进程存活（无需停留在「推送」页），但 App 被回收/停止后端口消失，脚本会拉起 App 再操作。
+
+### 6. 盒子保活应用 tsboot（`keepalive/tsboot/`）
+
+- 源码公开版在 `keepalive/tsboot/v2`（当前 2.2）；本机构建/签名材料仍在 `tools/tsboot`（不入库）。
+- 构建：`TS_KEYSTORE=... TS_STORE_PASS=... TS_KEY_PASS=... ./build.sh`（v2 先跑 JVM 单元测试；可用 `TS_REF_APK` 校验证书一致）。
+- `confirmVpn` 用的本机 tailnet IP 在 `KeeperService.java` 的 `OWN_VPN_IP_DANGBEI` / `OWN_VPN_IP_TENCENT` 留空，部署时填；`verify.py` 设备清单走 `TSBOOT_DEVICES` 环境变量。
+- 详见 `keepalive/README.md` 与 `keepalive/tsboot/v2/README.md`。
 
 ## 已知坑
 

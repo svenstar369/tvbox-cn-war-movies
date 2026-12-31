@@ -4,3 +4,8 @@ tools/
 .wbapp_*.genie
 __pycache__/
 *.pyc
+*.apk
+*.idsig
+*.keystore
+*.jks
+keepalive/tsboot/**/build/

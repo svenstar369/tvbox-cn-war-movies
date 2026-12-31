@@ -131,6 +131,35 @@
 
 **结果**：分组数量 电影 72/70/252，剧集 143/246/75。
 
+## 9. 影视仓（YSC 6.2.19）adb 推送仓库（2026-12-31）
+
+**用户**：影视仓 APK 的「仓库/线路推送」能不能走 adb 直接注入，免得每次开网页复制地址。
+
+**结论**：能。影视仓启动后在进程内起 NanoHTTPD（9978，被占则递增到 9999），网页上的「推送」就是 `POST /action`（form-urlencoded）：
+- 仓库/线路：`do=pushStore&pushStore_name=…&pushStore_url=…`（事件 `TYPE_STORE_PUSH=14`）
+- 单条推送：`do=push&url=…`（`TYPE_PUSH_URL=9`）；直播源：`do=livePush&live_name=&live_address=`（`TYPE_LIVE_PUSH=15`）；搜索：`do=search&word=`
+
+**关键发现**：
+1. `pushStore` 由电视端「配置」弹窗消费，该弹窗不在前台时接口返回 `ok` 但事件被丢弃；所以要先点开「配置」（`uiautomator dump` 找 `配置` 按钮点击），再 `adb forward` + `curl` 注入。
+2. 列表只显示 5 行，新仓库追加在最底部，需下滑验证；App 重启后仍在。重复推送会追加重复条目，不去重。
+3. 盒子网络实测 `raw.githubusercontent.com:443` 超时（`cdn.jsdelivr.net`、`gh-proxy.org`、自建 API 域名可达），推送与仓内线路 URL 需用可达镜像（gh-proxy 支持 `main/` 和 `refs/heads/main/` 两种写法）。
+4. APK 用 dex2c 壳（`assets/9a51d137.bin` + `libnc.so`），主业务类反编译不到，但 `x1/*` HTTP 服务与处理逻辑可读；`PushActivity` 不导出，`am start` 进不去。
+
+**落地**：`tools/ysc_push.sh <device> "<仓库名>" "<多仓URL>"`（`tools/` 已 gitignore，不公开）。在实体盒子上验证：推送 → 列表出现 → 重启 App 仍存在 → 删除测试条目恢复原状。
+
+## 10. 盒子保活/运维工具脱敏入库（2026-12-31）
+
+**用户**：把自研 APK 等「所有的活」都放进 GitHub 仓库，并部署到 WSL 机器。
+
+**做法**：
+- 新增 `keepalive/`：`tsboot/v2/`（保活应用 2.2 源码 + `AdbMonitorTest` + `verify.py`）、`tsboot/v1/`（1.5 归档）、`ysc_push.sh`（影视仓 adb 推送）。
+- **脱敏**：真实 tailnet IP 改为占位/环境变量（`KeeperService.OWN_VPN_IP_*` 留空、`verify.py` 读 `TSBOOT_DEVICES`、注释示例改 `<盒子IP>`）；`build.sh` 的签名口令改为 `TS_STORE_PASS` / `TS_KEY_PASS` 环境变量，keystore 路径 `TS_KEYSTORE`；v2 构建不再从 v1 脚本解析密码，改为可选 `TS_REF_APK` 校验证书。
+- **不入库**：`*.keystore`、`*.jks`、`*.apk`、`*.idsig`、`keepalive/tsboot/**/build/` 加入 `.gitignore`；本机 `tools/tsboot` 签名材料与构建环境原样保留。
+- **验证**：本机用 Android SDK + 本地 keystore 实跑 v1/v2 `build.sh` 通过（v2 含 JVM 单元测试与证书一致性校验）。
+- AGENTS.md 红线 1、仓库结构、常见任务 5/6 同步更新；`keepalive/README.md` 与 `tsboot/v2/README.md` 重写为公开版说明。
+
+**待办**：部署到 WSL（`home-pc` / 100.118.215.124，已可 SSH 直达，WSL2 Ubuntu，已装 docker/python3/git，未装 node、adb、tailscale）。
+
 ## 未完成 / 已知限制
 
 - 32 部仍无源（21 电影 + 11 剧集，片单见 `AGENTS.md` / `docs/SOURCES.md`），靠详情页「快速搜索」兜底。
